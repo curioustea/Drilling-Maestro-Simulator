@@ -2,17 +2,17 @@
 
 [Русская версия](DESIGN_CASE_STUDY.ru.md) · [Play the simulator](https://curioustea.github.io/Drilling-Maestro-Simulator/) · [Project overview](../README.md)
 
-**Version reviewed:** 0.4.0-beta.1 · Systems simulation · 2D, single-player
+**Version:** 0.4.0-beta.2 · Systems simulation · 2D, single-player
 
 ## Concept and audience
 
-Drilling Maestro turns directional oil and gas well construction into a game about planning, interpreting imperfect information and managing competing constraints. The player's objective is to land a well inside the assigned formation, drill the required productive interval (or recover core in an exploration well), and manage costs and complications.
+Drilling Maestro turns directional oil and gas well construction into a game about planning, working with incomplete information and managing interrelated constraints. The player's objective is to reach the target formation, drill the productive interval (or recover core in an exploration well), manage complications and stay within budget.
 
-The intended audience includes players interested in engineering and complex management/simulation games, as well as people who know drilling but want to explore it in an interactive setting. The game is designed for both groups; accessibility for novices remains a hypothesis to validate with real participants.
+The intended audience includes fans of complex simulations and engineering challenges, as well as people familiar with drilling who want to explore it in an interactive setting. Accessibility for newcomers is a design goal that needs to be tested with members of that audience.
 
-**My role:** as a drilling and well construction engineer, I define the gameplay rules, engineering assumptions, scenario requirements and player feedback, review implementation behaviour and refine decisions through play and regression checks. Generative AI assists with code, tests, interface implementation and documentation. The five examples below focus on design reasoning, not authorship of every line of implementation.
+**My contribution:** as a drilling and well construction engineer, I define the gameplay rules, engineering assumptions, scenario requirements and how information is presented to the player. I review how the implementation behaves and refine design decisions through playthroughs. Generative AI assists with code, tests, interface implementation and documentation. The sections below focus on design decisions and how their consequences were tested.
 
-## Core loop and design goals
+## Core loop and design principles
 
 ```mermaid
 flowchart LR
@@ -21,125 +21,123 @@ flowchart LR
     C --> D{Conditions or risk change?}
     D -- Yes --> E[Adjust settings or perform operation]
     E --> C
-    D -- Continue --> F[Reach target and drill planned interval]
+    D -- Continue --> F[Reach target and complete the planned programme]
     F --> G[Review score, costs and advice]
     G --> H[Retry or choose another assignment]
 ```
 
-The player should understand *why* a well succeeds or fails. Faster drilling alone is not success: drilling parameters, trajectory, equipment, uncertainty, time, budget and productive footage interact. Difficulty comes primarily from different scenario conditions, rather than multiplying a global penalty.
+The player should understand *why* a well succeeds or fails. Maximising the rate of penetration alone is not an optimal strategy: trajectory, drilling settings, equipment, uncertainty, time, budget and footage in the productive formation all influence one another. Difficulty comes primarily from differences in scenario conditions.
 
-The alternatives described below include historical approaches and plausible design alternatives used to explain the trade-offs; they are not all claimed to have been separately implemented or playtested.
+The sections below cover both previously used approaches and alternatives that help explain the reasoning behind the design decisions.
 
-## 1. Geological uncertainty that can be reasoned about
+## 1. Manageable geological uncertainty
 
-**Problem.** If the player knows every exact pressure threshold, geology becomes a lookup table. If all information is hidden or continually rerolled, complications feel arbitrary.
+**Problem.** If exact allowable pressure limits are revealed in advance, geology becomes a lookup table. In real well construction, some degree of uncertainty remains even in well-studied areas. However, if random conditions are continually recalculated, complications feel arbitrary.
 
-**Alternatives.** Display exact safe limits; reveal conditions only through trial and error; or give a stable forecast with uncertainty and observable responses.
+**Alternatives.** Display exact safe limits; reveal conditions only through trial and error; or provide a stable forecast that includes uncertainty, with observable responses to the actual conditions.
 
-**Decision and rationale.** Use the third approach. A project exposes predicted formation pressures and confidence, while actual conditions are sampled once for that well. The player can prepare before entering a challenging interval, monitor gauges and adjust when the actual response differs. Repeating an assignment keeps the same underlying scenario, so improvement comes from decisions rather than an easier random draw.
+**Decision and rationale.** The third approach was chosen. The geological assignment shows predicted pressures and confidence levels, while actual conditions are generated once for each well. The player can prepare before entering a challenging interval, monitor readings and respond to deviations. Repeating the assignment reproduces the same conditions, allowing the player to improve the outcome through their own decisions.
 
-**Implementation.** Six regional fields have different target geometry, rock conditions and pressure profiles. Difficulty rises from a relatively approachable scenario to thin targets, more demanding trajectories and greater pressure uncertainty. The forecast remains separate from actual conditions; indicators and diagnostics reveal consequences.
+**Implementation.** Six regional scenarios differ in target depth and geometry, rock properties, pressure conditions and operational difficulty. Forecasts are not replaced by actual values; the consequences of actual conditions become apparent through readings and diagnostics.
 
-![Assignment with geological target, trajectory constraints and forecast](screenshots/assignment-en.png)
+![Geological assignment with target parameters and forecast](screenshots/assignment-en.png)
 
-*The assignment provides a target, geometry and forecast before drilling. It is a planning tool, not a list of all hidden operating limits.*
+*The assignment provides information for planning while preserving uncertainty about the actual geology.*
 
-**Evidence.** Regression tests confirm reproducible geological realization, fixed forecasts, continuous pressure trends across 200 generated deep wells, and compatible simulated mud-density windows across 500 reef scenario seeds. These checks establish model consistency, not real-world calibration or novice comprehension. [Geology tests](../tests/geology.test.ts) · [pressure tests](../tests/deepFields.test.ts) · [reef tests](../tests/eastSiberia.test.ts).
+**Validation.** Regression tests confirm reproducible geological conditions, unchanged forecasts, continuous pressure profiles across 200 generated deep wells, and the existence of allowable drilling fluid densities within the model across 500 generated reef scenarios. [Geology](../tests/geology.test.ts) · [pressure tests](../tests/deepFields.test.ts) · [reef model](../tests/eastSiberia.test.ts).
 
-**Next validation.** Ask players to explain the difference between predicted pressure and observed risk before and after entering a new interval.
+**Further testing.** Assess how well players understand the uncertainty of the geological forecast, recognise deviations from expected conditions and adapt drilling settings in time.
 
-## 2. Make equipment, efficiency and risk one system
+## 2. Equipment, efficiency and risk as one system
 
-**Problem.** If more weight on bit or expensive equipment simply produces faster drilling, the optimal strategy is obvious. Conversely, a complication caused by an invisible cumulative penalty can feel unfair. An early iteration also allowed long slide exposure above the target to trigger an instant sticking event on entry into a permeable bed.
+**Problem.** If increasing weight on bit or purchasing more expensive equipment always speeds up drilling, an obvious dominant strategy emerges. Conversely, invisible cumulative penalties can feel unfair. In an early iteration, prolonged slide drilling above the productive formation could trigger immediate sticking upon entering a permeable reservoir.
 
-**Alternatives.** Retain scalar penalties and direct upgrades; implement a full engineering simulator; or preserve the relationships that matter to the player using tractable approximations.
+**Alternatives.** Retain simplified coefficients and linear upgrades; implement a full engineering calculation model; or preserve the key relationships in an approximate model that the player can explore.
 
-**Decision and rationale.** Use the third approach. More aggressive settings can improve penetration, but they interact with load transfer, torque, wear and mud conditions. A player can buy equipment, change the steering mode, accept a slower interval, or pay for a trip. Each choice has a measurable cost and a context in which it is useful.
+**Decision and rationale.** The third approach was chosen. Increasing weight on bit may improve the rate of penetration, but its effect is linked to load transfer, torque, wear and drilling fluid conditions. Purchasing equipment, changing operating settings, drilling more slowly or performing a trip should each have a cost and circumstances in which the choice makes sense.
 
-**Implementation.** Drill-string resistance depends on the geometry of the drilled path rather than only the total bend. Rotation improves load transfer but requires torque; friction, mud type and equipment affect the result. Purchasing a rotary steerable system does not install it automatically: a trip has time and cost. Sticking risk accumulates from the relevant local conditions, can be seen before a failure, and the player can take preventive action or accept the risk.
-
-**Decision loop:**
+**Implementation.** Drillstring resistance depends on the geometry of the drilled wellbore rather than only its cumulative tortuosity, as it did previously. Rotation improves axial load transfer but requires torque; drilling fluid type and the equipment configuration affect the result. Installing newly purchased equipment requires a trip, costing both time and money. Sticking risk accumulates under relevant local conditions; a warning allows the player to take preventive action or continue at risk.
 
 ```mermaid
 flowchart TD
-    A[Steering and drilling settings] --> B[Rate of penetration and load transfer]
-    B --> C[Progress, wear and time cost]
-    A --> D[Pressure and sticking risk]
+    A[Drilling settings and trajectory control] --> B[Rate of penetration and load transfer]
+    B --> C[Footage, wear and time costs]
+    A --> D[Pressures and sticking risk]
     D --> E[Warning or complication]
     E --> F[Change settings, rotate, trip or recover]
     F --> A
-    C --> G[Budget and assignment outcome]
+    C --> G[Budget and assignment completion]
     E --> G
 ```
 
-![Contextual complication feedback highlights the relevant flow and status indicators](screenshots/complication-en.png)
+![Example of feedback during a complication](screenshots/complication-en.png)
 
-**Evidence.** Tests confirm that rotating improves axial transfer while requiring wall torque, longer horizontal intervals increase resistance, and changing mud type has a modeled effect. Sticking no longer appears instantly solely because the preceding slide was long; risk grows gradually in the relevant conditions and rotation reduces it. [Resistance tests](../tests/resistanceModel.test.ts) · [complication tests](../tests/complications.test.ts).
+**Validation.** Tests confirm that rotation improves axial load transfer while increasing the required torque, and that a long horizontal interval increases resistance. The revised sticking model no longer triggers an immediate complication solely because of a preceding long slide: risk builds gradually under relevant conditions and decreases with rotation. [Resistance tests](../tests/resistanceModel.test.ts) · [complication tests](../tests/complications.test.ts).
 
-**Next validation.** Observe whether players can explain the trade-off in their own words and whether they choose equipment for a reason rather than always choosing the most expensive option.
+**Further testing.** Observe whether players can explain the trade-off between drilling speed and risk, and whether they make reasoned equipment choices rather than automatically buying the most expensive option.
 
 ## 3. Information hierarchy instead of a simplified control panel
 
-**Problem.** The real task involves many indicators, controls and warnings. A small number of simplified controls would remove meaningful decisions, but presenting everything with equal emphasis overloads the screen. Changing numerical values and modal windows also disrupted the original layout and flow.
+**Problem.** Monitoring many indicators and managing numerous parameters is part of the task itself. Oversimplifying the console removes meaningful decisions, while giving all interface elements the same visual priority makes information difficult to find.
 
-**Alternatives.** Hide advanced controls; distribute each subsystem across separate pages; or keep the industrial console with a consistent hierarchy and contextual detail.
+**Alternatives.** Hide some controls; divide systems into separate screens; or retain a unified industrial-style console while establishing a visual hierarchy and adding contextual views.
 
-**Decision and rationale.** Preserve the unified console. Make the current objective, trend and abnormal states prominent, while keeping the most relevant controls available. Use scale-dependent views rather than a separate minigame for steering.
+**Decision and rationale.** The unified console was retained. The current objective, key readings, trends and hazardous conditions should be easy to identify, while the controls remain visible. Different geological section scales support different decisions without a separate geosteering minigame.
 
-**Implementation.** The main view shows the geological section, the predicted trajectory and actual section scales. Zooming towards the target or into the reservoir supports a different decision at each stage; pressure, return flow, load/torque indicators and context-sensitive operations remain nearby. Numeric readouts have fixed positions; modal tasks pause the simulation.
+**Implementation.** The full geological section, target zoom and geosteering view support the transition from planning to keeping the wellbore within the formation. Depth and horizontal displacement scales, trajectory forecasts, instruments and available operations are brought together in one interface. Numeric readouts have fixed positions, and the simulation pauses when operational dialogs are opened.
 
-![Geosteering with forecast path, formation boundaries and live controls](screenshots/geosteering-en.png)
+![Geosteering, trajectory forecast, formation boundaries and key readings](screenshots/geosteering-en.png)
 
-**Evidence.** Visual and browser checks covered the main menu, console and dialogs at 1366×768 and 1920×1080, including stable readout positions, context-card placement, section scales and consistent geometry. Tests also verify that operations such as saving, report viewing and project replacement preserve the expected game state. [UI model tests](../tests/uiModel.test.ts) · [guided-demo tests](../tests/guided-demo.test.ts) · [browser smoke tests](../tests/menu-smoke.cjs).
+**Validation.** Visual and browser checks covered the menu, console and dialogs at 1366×768 and 1920×1080, including stable numeric readout positions, contextual guidance placement, scales and consistent geometry. Navigation between windows, saving and cancellation of current well replacement were also tested. [UI tests](../tests/uiModel.test.ts) · [guided demo](../tests/guided-demo.test.ts) · [browser checks](../tests/menu-smoke.cjs).
 
-**Next validation.** Use a first-session task to see whether players find the right indicator before changing a drilling setting, and record where they search unsuccessfully.
+**Further testing.** During the first independent assignment, observe whether players find the relevant indicator before changing drilling settings and where they have difficulty finding information.
 
-## 4. Teach the actual game without risking a saved well
+## 4. Learning on the actual console without risking a saved well
 
-**Problem.** Reading a reference manual before playing creates a high entry barrier. The initial trial entry provided a real well but did not guide players through the most important relationships. Rapid automated sections made some changes in readings easy to miss.
+**Problem.** Requiring players to read a lengthy technical manual before playing creates a high barrier to entry. The original trial session launched an actual simulated well, but presented only basic theoretical explanations without guiding players through the interface itself. During rapid automated drilling, some changes in instrument readings were difficult to notice.
 
-**Alternatives.** A text-only help screen; a scripted tutorial with unrelated controls; or a guided session built from the normal game systems.
+**Alternatives.** Retain text-based help; create a separate scripted tutorial with different controls; or use the actual game systems in an isolated demonstration session.
 
-**Decision and rationale.** Use an isolated guided session with the real controls. The player learns by making a change, observing the response and understanding how that affects the objective. Keep technical help available for those who want deeper explanations.
+**Decision and rationale.** The third approach was chosen. Players learn by changing a setting themselves, observing the consequences and understanding how these relate to the objective. More detailed engineering help is available for those who want to explore the subject further.
 
-**Implementation.** The demo presents contextual cards beside the active block, dims irrelevant areas, slows important changes, highlights the affected readings and allows pauses or skipped waiting. It introduces drilling, steering, complication previews and the report. The final section lets players change the steering target while drilling, and the resulting trajectory is evaluated by the normal scoring rules. The trial does not overwrite the main save.
+**Implementation.** The demo presents contextual cards beside the relevant interface sections, dims secondary areas, slows important changes and highlights instrument readings. Players can pause or skip waiting. The tutorial introduces drilling settings, trajectory control, examples of complications and the report. In the final interval, players can change the target inclination while drilling; the normal scoring system takes the actual trajectory into account. The trial does not overwrite the main saved well.
 
 ![Quick demo available from the main menu](screenshots/main-menu-en.png)
 
-**Evidence.** A development check of the selected rock transition recorded penetration falling from 21.6 to 18.4 m/h at an unchanged load setting: this was used to make the visible feedback clear in the lesson. Automated guided runs checked both complication previews, adjustable angle, report walkthrough, cancellation/restart and preservation of the main save. The recorded automated duration is not a human completion-time measurement. [Help and learning design](HELP_AND_LOCALIZATION.md) · [guided-demo tests](../tests/guided-demo.test.ts) · [save lifecycle checks](../tests/compiled-session.test.cjs).
+**Validation.** During a check of the selected transition between rock types, the rate of penetration (ROP) decreased from 21.6 to 18.4 m/h at an unchanged weight on bit; this transition became a clear example of changing instrument readings. Automated browser playthroughs tested both complication examples, inclination changes, the report walkthrough, replaying, exiting and save isolation. [Learning system](HELP_AND_LOCALIZATION.md) · [guided demo](../tests/guided-demo.test.ts) · [save tests](../tests/compiled-session.test.cjs).
 
-**Next validation.** Measure where first-time players pause, skip, misinterpret a reading or need help; ask them to drill independently after the tutorial.
+**Further testing.** Record where newcomers pause the game, skip an explanation, misinterpret readings or ask for help; give them an independent assignment after the demo.
 
-## 5. Reward the quality of the assignment, not simply activity
+## 5. Evaluating the quality of assignment completion
 
-**Problem.** Scoring by total drilled distance or completion time would reward leaving the target or ignoring operational risk. It would also treat a development well and an exploration well as if they had the same purpose.
+**Problem.** Scoring solely by drilled footage or drilling speed would encourage leaving the target formation and ignoring risks. In addition, the evaluation criteria differ between development and exploration wells.
 
-**Alternatives.** Binary success/failure; a single speed or cost score; or separate, visible criteria reflecting the actual assignment.
+**Alternatives.** A binary success or failure rating; a single speed or cost metric; or a clear breakdown of points based on the assignment requirements.
 
-**Decision and rationale.** Use a transparent score out of 100, coupled with a report of what actually happened. The player can compare the result against their original goal and isolate a decision to change next time.
+**Decision and rationale.** A transparent score out of 100 was chosen, accompanied by a report of the events that actually occurred. Players can compare their result against the original assignment and identify one decision to change on the next attempt.
 
 **Implementation.** For a development well:
 
 | Criterion | Maximum score |
 | --- | ---: |
 | Hitting the geological target | 25 |
-| Landing inclination and direction | 15 |
-| Footage in the productive interval | 35 |
-| Budget and incident management | 25 |
+| Entry inclination and direction | 15 |
+| Footage drilled within the productive formation | 35 |
+| Budget and complication management | 25 |
 | **Total** | **100** |
 
-Exploration replaces the productive-footage criterion with coring coverage, recovery and sample quality; landing includes the required approach and profile. An early finish freezes the run and awards only achieved criteria. The report includes the plotted trajectory, expenses, mode shares and actionable advice based on recorded events. The same assignment can be retried.
+For an exploration well, horizontal footage is replaced by coring coverage, core recovery and core integrity; the entry criterion accounts for the approach and well profile. Ending a run early freezes the current state and awards only the points earned so far. The report includes the actual well profile, expenses, drilling mode statistics and advice based on recorded events. The same assignment can be retried.
 
-![Example completed well report with score breakdown](screenshots/report-en.png)
+![Example final well report with scoring criteria](screenshots/report-en.png)
 
-**Evidence.** Tests confirm that drilling outside the designated productive bed earns no credit, exploration does not complete by accumulating horizontal footage, and costs reconcile without double-counting tripping. The guided browser run reaches a scored report using scripted test inputs; this is not a measured success rate of real users. [Assignment tests](../tests/wellProject.test.ts) · [reporting tests](../tests/reporting.test.ts) · [scenario tests](../tests/geology.test.ts).
+**Validation.** Tests confirm that drilling outside the designated productive formation does not count towards the required footage, an exploration well cannot be completed by accumulating horizontal footage, and costs reconcile without double-counting trips. The automated demo playthrough reaches the final report using predefined test actions. [Assignment tests](../tests/wellProject.test.ts) · [reports](../tests/reporting.test.ts) · [scenarios](../tests/geology.test.ts).
 
-**Next validation.** Ask players to interpret their score and propose one change for a repeat attempt; observe whether the report leads to a specific, justified decision.
+**Further testing.** Ask players to interpret their score and identify one change for a repeat attempt; assess whether the report helps them formulate a specific decision.
 
-## Development and current evidence
+## Iterative development and validation status
 
-The project evolved through a playable prototype, more detailed interaction between drilling systems, revised geological scenarios, and interface and tutorial iterations. I used actual playthrough observations, targeted regression cases and checks of generated scenarios to refine the rules and feedback. For version 0.4.0-beta.1, TypeScript validation, 195 automated tests, the production build and both English/Russian browser scenarios passed. The hosted web version is available to play. [Validation record](README.md#validation).
+The project evolved from a playable prototype towards more interconnected mechanics and refined geological scenarios, followed by improvements to the interface and tutorial. Validation included my own playthroughs, targeted regression scenarios and checks of generated conditions. For version 0.4.0-beta.2, type checking, 195 automated tests, the production build and Russian and English browser scenarios all passed. The [web version](https://curioustea.github.io/Drilling-Maestro-Simulator/) is available to play. [Validation results](README.md#validation).
 
-These are functional and simulation-consistency checks. They do not establish player retention, engagement, learning effectiveness, or a claim of engineering-grade accuracy. Usability and perceived fairness are questions for the next external participant sessions. Engineering models are approximations used for the game, not operational guidance for an actual well.
+These results demonstrate functional correctness and the consistency of the game model. Clarity for new audiences and the perceived fairness of the game's constraints remain to be assessed in user testing sessions.
 
 [Play Drilling Maestro](https://curioustea.github.io/Drilling-Maestro-Simulator/) · [Screenshots](screenshots/README.md) · [Development history](CHANGELOG.md)

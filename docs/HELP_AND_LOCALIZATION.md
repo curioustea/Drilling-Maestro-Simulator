@@ -1,6 +1,6 @@
 # Help and localization
 
-[Documentation index](README.md) · Version 0.4.0-beta.1
+[Documentation index](README.md) · Version 0.4.0-beta.2
 
 ## Learning design
 

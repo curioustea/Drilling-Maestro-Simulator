@@ -2,7 +2,7 @@
 
 [Project overview](../../README.md) · [Documentation](../README.md)
 
-Actual captures from the browser tests of version `0.4.0-beta.1` on 15 December 2026. The screenshots show the working game, including the report of an example completed well.
+Actual captures from the browser tests of version `0.4.0-beta.1` on 15 December 2026. Version `0.4.0-beta.2` retains the same gameplay and interface. The screenshots show the working game, including the report of an example completed well.
 
 ## Main menu
 

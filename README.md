@@ -1,6 +1,6 @@
 # Drilling Maestro
 
-**[Play in your browser](https://curioustea.github.io/Drilling-Maestro-Simulator/)** · [Русская версия](README.ru.md) · **Version 0.4.0-beta.1** · Playable pre-release · EN / RU
+**[Play in your browser](https://curioustea.github.io/Drilling-Maestro-Simulator/)** · [Русская версия](README.ru.md) · **Version 0.4.0-beta.2** · Playable pre-release · EN / RU
 
 **Drilling Maestro is a 2D simulator of directional oil and gas well construction.** The aim is to let players drill a well under conditions that approximate real-world drilling. Plan a trajectory through the geological section, steer the bit into the target formation, adjust drilling parameters, manage equipment and respond to changing downhole conditions while completing the assignment within budget.
 
@@ -45,7 +45,7 @@ Drilling Maestro is a personal project made by a drilling and well construction 
 
 - React, TypeScript, Vite, Canvas 2D, Tailwind CSS; Electron for the Windows build and a service worker for the PWA.
 - Simulation logic, scenarios, UI, localization and session storage are separated in the codebase. No external API or API key is required to play.
-- **Validation on 15 December 2026 (0.4.0-beta.1):** TypeScript check, 195/195 automated tests and production build passed. Browser checks passed for the RU menu and save lifecycle, plus EN settings, help, project selection, gameplay, guided demo and report at desktop sizes (1366×768 and 1920×1080). See [testing](docs/README.md#validation).
+- **Validation on 15 December 2026 (0.4.0-beta.2):** TypeScript check, 195/195 automated tests and production build passed. Browser checks passed for the RU menu and save lifecycle, plus EN settings, help, project selection, gameplay, guided demo and report at desktop sizes (1366×768 and 1920×1080). See [testing](docs/README.md#validation).
 - The geological scenarios and engineering models use approximations calibrated for simulation gameplay. The application is intended for interactive simulation, not for calculating or operating a real well.
 
 ## Run from source
@@ -65,6 +65,8 @@ npm run preview
 ```
 
 For Windows, run `build-windows-exe.bat` on Windows or `npm run dist:win`. The result is `release/Maestro Drilling.exe`; keep the entire `release/` directory together. See the [Windows build guide](docs/WINDOWS_DESKTOP_GUIDE.md).
+
+The portable Windows package is for Windows x64 and is not code-signed. Extract the entire ZIP before starting the executable; the installed Node.js runtime is not needed to play.
 
 ## Further reading
 

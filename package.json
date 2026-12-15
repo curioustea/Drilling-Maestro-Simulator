@@ -2,7 +2,7 @@
   "name": "drilling-maestro",
   "private": true,
   "type": "module",
-  "version": "0.4.0-beta.1",
+  "version": "0.4.0-beta.2",
   "description": "Drilling Maestro — a 2D well construction simulator",
   "author": "Drilling Maestro",
   "engines": {

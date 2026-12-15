@@ -1,6 +1,6 @@
 # Gameplay guide
 
-[Documentation](README.md) · [Project overview](../README.md) · Version 0.4.0-beta.1
+[Documentation](README.md) · [Project overview](../README.md) · Version 0.4.0-beta.2
 
 ## First session
 
