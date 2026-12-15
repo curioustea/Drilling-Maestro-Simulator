@@ -1,0 +1,80 @@
+name: Package Windows beta release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-windows.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout public source
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate
+        run: |
+          npm run lint
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build Windows application
+        run: npm run dist:win
+      - name: Package and verify ZIP
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($version -notmatch '^\d+\.\d+\.\d+-beta\.\d+$') { throw 'Expected a beta version' }
+          if (-not (Test-Path 'release/Maestro Drilling.exe')) { throw 'Missing executable' }
+          if (-not (Test-Path 'release/resources/app.asar')) { throw 'Missing app archive' }
+          $staging = Join-Path $env:RUNNER_TEMP 'maestro-release'
+          New-Item -ItemType Directory -Path $staging | Out-Null
+          Copy-Item -LiteralPath release -Destination (Join-Path $staging 'Drilling-Maestro') -Recurse
+          $zip = Join-Path $staging "Drilling-Maestro-$version-win-x64.zip"
+          Compress-Archive -LiteralPath (Join-Path $staging 'Drilling-Maestro') -DestinationPath $zip -CompressionLevel Optimal
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $sum = "$zip.sha256"
+          "$hash  $(Split-Path $zip -Leaf)" | Set-Content -LiteralPath $sum -Encoding ascii
+          "RELEASE_VERSION=$version" >> $env:GITHUB_ENV
+          "RELEASE_ZIP=$zip" >> $env:GITHUB_ENV
+          "RELEASE_CHECKSUM=$sum" >> $env:GITHUB_ENV
+      - name: Publish beta pre-release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v$env:RELEASE_VERSION"
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $tag already exists; leaving it unchanged."
+            exit 0
+          }
+          $notes = @'
+          Drilling Maestro — directional oil and gas well construction simulator.
+
+          - Play in your browser: https://curioustea.github.io/Drilling-Maestro-Simulator/
+          - Portable Windows x64: extract the complete ZIP and run Maestro Drilling.exe.
+          - The build is unsigned. The simulation uses fictionalized regional scenarios. No external player sessions have been conducted.
+          - Type checking, automated tests, and production build passed; see the validation record and changelog in the repository.
+
+          This is a beta pre-release.
+          '@
+          $noteFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          Set-Content -LiteralPath $noteFile -Value $notes -Encoding utf8
+          gh release create $tag $env:RELEASE_ZIP $env:RELEASE_CHECKSUM --title "Drilling Maestro $env:RELEASE_VERSION" --target $env:GITHUB_SHA --prerelease --notes-file $noteFile --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
