@@ -9,6 +9,7 @@ This directory contains the simulator's gameplay guide, engineering references, 
 | Document | Purpose |
 | --- | --- |
 | [Gameplay guide](GAMEPLAY.md) | How to start, what the player controls, how assignments and evaluation work. |
+| [Game Design Case Study](DESIGN_CASE_STUDY.md) ([RU](DESIGN_CASE_STUDY.ru.md)) | Design reasoning, alternatives and validation for five decisions. |
 | [Screenshot gallery](screenshots/README.md) | Actual pre-release interface, gameplay, guidance and report. |
 | [Windows build guide](WINDOWS_DESKTOP_GUIDE.md) (RU) | Build, launch, update and save locations. |
 | [Help and localization](HELP_AND_LOCALIZATION.md) | Onboarding, help design and EN/RU catalog. |

@@ -1,6 +1,6 @@
 # Drilling Maestro
 
-[Русская версия](README.ru.md) · **Version 0.4.0-beta.1** · Playable pre-release · EN / RU
+**[Play in your browser](https://curioustea.github.io/Drilling-Maestro-Simulator/)** · [Русская версия](README.ru.md) · **Version 0.4.0-beta.1** · Playable pre-release · EN / RU
 
 **Drilling Maestro is a 2D simulator of directional oil and gas well construction.** The aim is to let players drill a well under conditions that approximate real-world drilling. Plan a trajectory through the geological section, steer the bit into the target formation, adjust drilling parameters, manage equipment and respond to changing downhole conditions while completing the assignment within budget.
 
@@ -8,7 +8,7 @@
 
 ## Play the game
 
-[Run the web version locally](#run-from-source), or build the Windows application. Start with **Quick demo** to learn the drilling controls, or choose **New well** to work through a full assignment.
+Open the browser version via the link above, or [run the game locally / build the Windows application](#run-from-source). Start with **Quick demo** to learn the drilling controls, or choose **New well** to work through a full assignment.
 
 The guided demo introduces the actual drilling console, changes in rock conditions, directional steering, example complications and the final report. It uses a separate trial session, so exploring it does not overwrite a saved well.
 
@@ -39,7 +39,7 @@ The guided demo introduces the actual drilling console, changes in rock conditio
 
 ## About the project
 
-Drilling Maestro is a personal project by **Aleksei Korolev**, a drilling and well construction engineer. It brings the technical principles of well construction into an interactive simulation, informed by published geological and engineering sources. I design the simulation rules, define engineering assumptions and scenario requirements, and review the behaviour through gameplay and regression checks. Generative AI assists with implementing the code, tests, interface and documentation.
+Drilling Maestro is a personal project made by a drilling and well construction engineer. It brings the technical principles of well construction into an interactive simulation, informed by published geological and engineering sources. Personal contribution – design the simulation rules, define engineering assumptions and scenario requirements, and review the behaviour through gameplay and regression checks. Generative AI assists with implementing the code, tests, interface and part of documentation.
 
 ## Technology and validation
 
@@ -69,5 +69,6 @@ For Windows, run `build-windows-exe.bat` on Windows or `npm run dist:win`. The r
 ## Further reading
 
 - [Gameplay guide and project documentation](docs/README.md) – game mechanics, controls, model assumptions and validation.
+- [Game Design Case Study](docs/DESIGN_CASE_STUDY.md) – five design decisions, their trade-offs and validation.
 - [Screenshots](docs/screenshots/README.md) – actual captures of this pre-release.
 - [Changelog](docs/CHANGELOG.md) – development history (Russian).
