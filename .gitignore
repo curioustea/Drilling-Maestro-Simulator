@@ -1,0 +1,38 @@
+node_modules/
+.cache/
+build/
+output/
+.aistudio/
+dist/
+dev-dist/
+release/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+# Local editor, credentials and agent configuration
+.vscode/
+.idea/
+.agents/
+.codex/
+.aws/
+*.pem
+*.key
+*.pfx
+*.p12
+*.tsbuildinfo
+*.local
+Thumbs.db
+~$*
+
+# Local planning/review files; approved terminology is documented in Markdown.
+/План.docx
+/docs-local/
+/docs/Глоссарий проекта.xlsx
+/docs/PORTFOLIO_AUDIT_2026-12-12.md
+
+# Generated distributables (release/ is already ignored).
+*.exe
+*.msi
+*.zip

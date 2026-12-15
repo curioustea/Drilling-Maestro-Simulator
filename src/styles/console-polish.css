@@ -1,0 +1,235 @@
+/* Preserve the existing console, but group related information as instrument cards. */
+.drill-ui-modern {
+  --drill-bg: var(--dm-bg); --drill-panel: var(--dm-surface); --drill-panel-alt: var(--dm-raised);
+  --drill-line: var(--dm-line); --drill-text: var(--dm-text); --drill-muted: var(--dm-muted);
+  --drill-amber: var(--dm-accent); --drill-blue: var(--dm-info); --drill-green: var(--dm-success); --drill-red: var(--dm-danger);
+  font-family: var(--dm-font); font-variant-numeric: tabular-nums; line-height: 1.3;
+}
+.drill-ui-modern h2 { font-size: 13px; color: var(--drill-text); letter-spacing: .01em; }
+.drill-ui-modern button, .drill-ui-modern summary { min-height: 32px; border-radius: 7px; padding: 5px 9px; font-weight: 550; transition: background-color .12s, border-color .12s, color .12s; }
+.drill-ui-modern button:not([aria-pressed=true]):not(:disabled):hover, .drill-ui-modern summary:hover { border-color: var(--dm-line-hover); background-color: #24374b; }
+.drill-ui-modern button[aria-pressed=true]:not(:disabled):hover { filter: brightness(1.09); }
+.drill-ui-modern button:not(:disabled):active { filter: brightness(.91); }
+.drill-ui-modern button:disabled { opacity: .43; }
+.drill-ui-modern input[type=range] { height: 23px; min-height: 22px; accent-color: var(--drill-amber); }
+.drill-header { padding: 6px 13px; gap: 15px; background: var(--drill-bg); position: relative; z-index: 20; }
+.drill-header .drill-brand { gap: 8px; text-align: left; padding: 4px 6px; margin-left: -6px; max-width: 260px; min-width: 0; }
+.drill-brand > span:first-child { width: 35px; height: 35px; padding: 0; display: grid; place-items: center; border-radius: 7px; font-size: 13px; }
+.drill-brand > div { display: grid; gap: 2px; min-width: 0; }
+.drill-brand .drill-brand-mark { width:35px; height:35px; flex:none; border-radius:7px; }
+.drill-brand > div b { font-size: 14px; line-height: 1.15; }
+.drill-brand > div small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 195px; font-size: 11px; line-height: 1.2; }
+.drill-brand .drill-brand-arrow { background: transparent; padding: 0; color: var(--drill-muted); font-size: 17px; }
+.drill-depths { --drill-depth-slot: 108px; --drill-angle-slot: 116px; justify-content: flex-start; gap: 0; min-width: calc(2 * var(--drill-depth-slot) + var(--drill-angle-slot)); }
+.drill-depths > span { display: grid; flex: 0 0 var(--drill-depth-slot); gap: 2px; padding: 0 12px; line-height: 1.15; border-left: 1px solid var(--drill-line); min-width: 0; }
+.drill-depths > span:last-child { flex-basis: var(--drill-angle-slot); }
+.drill-depths > span:first-child { border-left: 0; }
+.drill-depths b { margin: 0; font-size: 16px; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.drill-budget { display: grid; justify-items: end; gap: 2px; line-height: 1.15; margin-left: auto; }
+.drill-budget b { font-size: 17px; }
+.drill-header nav { gap: 6px; }
+.drill-header nav > button { padding: 6px 10px; background: var(--drill-panel); }
+.drill-extra-menu summary { display: grid; place-items: center; width: 33px; padding: 4px; font-size: 17px; }
+.drill-extra-menu > div { top: 40px; width: 232px; padding: 10px; box-shadow: var(--dm-shadow); }
+.drill-extra-menu > div small { white-space: normal; padding: 4px 6px; }
+.drill-stage { border-bottom: 1px solid var(--drill-line); }
+.drill-sidebar { min-height: 0; background: var(--drill-panel); }
+.drill-sidebar-body { flex: 1; padding: 10px 12px 12px; scrollbar-gutter: stable; }
+.drill-live { min-height: 54px; padding: 8px 12px; background: var(--drill-bg); gap: 10px; }
+.drill-live-reading { gap: 4px; }
+.drill-live-reading > span { font-size: 12px; }
+.drill-live-reading > b { font-size: 19px; }
+.drill-live-reading small { font-size: 11px; }
+.drill-ui-modern .drill-live-status { max-width: 52%; justify-content: flex-start; min-height: 36px; gap: 7px; padding: 6px 10px; }
+.drill-live-status > span:last-child { margin-left: auto; }
+.drill-state-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--drill-muted); }
+.drill-live-status[data-state=normal] .drill-state-dot { background: var(--drill-green); box-shadow: 0 0 0 3px #75dfb11f; }
+.drill-live-status[data-state=warning] .drill-state-dot { background: var(--drill-amber); }
+.drill-live-status[data-state=critical] .drill-state-dot { background: var(--drill-red); }
+.drill-live-status[data-state=paused] { color: var(--drill-muted); }
+.drill-workspace-nav { padding: 7px 12px; gap: 6px; background: var(--drill-panel); }
+.drill-ui-modern .drill-workspace-nav > button { min-height: 34px; font-size: 13px; }
+.drill-ui-modern .drill-workspace-nav > button[aria-pressed=true] { background: #162d43; border: 1px solid #547d9b; border-bottom: 2px solid var(--drill-blue); color: var(--drill-text); }
+.drill-indicator-board { gap: 8px; }
+.drill-indicator-board > section, .drill-casing-card, .drill-casing-operation, .drill-casing-installed, .drill-flow-readings, .drill-flow-chart, .drill-flow-tanks { background: var(--dm-card); border-radius: var(--dm-radius); border-color: var(--drill-line); }
+.drill-indicator-board > section { padding: 9px 11px; }
+.drill-progress { min-height: 0; }
+.drill-progress-total > b { font-size: 21px; line-height: 1.2; }
+.drill-progress-total > b small { font-size: 12px; }
+.drill-progress-track { height: 6px; margin-top: 5px; }
+.drill-indicator-board .drill-instruments { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 8px; margin-top: 8px; }
+.drill-instruments > div { min-width: 0; background: #142235; border-radius: 6px; padding: 5px 7px; gap: 3px; }
+.drill-instruments > div > span { font-size: 12px; line-height: 1.2; }
+.drill-instruments b { font-size: 17px; font-weight: 650; line-height: 1.15; }
+.drill-instruments b small { font-size: 11px; }
+.drill-aux-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--drill-line); }
+.drill-aux-metrics > div { display: grid; gap: 3px; min-width: 0; }
+.drill-aux-metrics span { font-size: 11px; line-height: 1.2; color: var(--drill-muted); }
+.drill-aux-metrics b { font-size: 14px; line-height: 1.2; white-space: nowrap; }
+.drill-aux-metrics b small { font-size: 10px; }
+.drill-density-control h2 b { font-size: 18px; }
+.drill-density-window { font-size: 15px; gap: 5px; }
+.drill-window-captions { line-height: 1.25; }
+.drill-indicator-board > .drill-recommended { grid-column: 1/-1; }
+.drill-recommended > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.drill-recommended > div > span { flex-wrap: wrap; gap: 2px 4px; white-space: normal; }
+.drill-rock-brief { font-size: 12px; margin-top: 5px; }
+.drill-rock-brief > small { font-size: 11px; }
+.drill-quick-dock { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 7px; flex: none; padding: 8px 10px; background: var(--drill-bg); border-top: 1px solid var(--drill-line); }
+.drill-quick-dock > section { min-width: 0; padding: 7px 8px; border: 1px solid var(--drill-line); border-radius: 7px; background: var(--dm-card); }
+.drill-quick-dock .drill-recommended > div { display: flex; flex-wrap: wrap; gap: 3px 9px; }
+.drill-quick-dock .drill-recommended > div > span { font-size: 11px; }
+.drill-quick-dock .drill-rock-brief { font-size: 11px; }
+.drill-quick-dock .drill-rock-brief > small { font-size: 10px; }
+html[lang="en"] .drill-quick-dock .drill-rock-brief { flex-wrap: wrap; gap: 2px 7px; }
+html[lang="en"] .drill-quick-dock .drill-rock-brief > span { white-space: normal; overflow-wrap: anywhere; }
+.drill-operation-dock { flex: none; }
+.drill-operation-dock h2 { align-items: baseline; gap: 8px; }
+.drill-operation-dock .drill-operation-note { margin-top: 5px; flex-wrap: wrap; justify-content: space-between; gap: 2px 6px; font-size: 11px; font-weight: 400; }
+.drill-operation-dock .drill-operation-buttons { gap: 7px; margin-top: 7px; }
+.drill-operation-dock .drill-operation-buttons.has-core > button:last-child { grid-column: 1/-1; }
+.drill-operation-dock button { min-height: 34px; white-space: normal; padding: 4px 6px; }
+.drill-operation-dock .drill-bop:not(:disabled):hover { background: #462d39; color: #ffd0d0; border-color: #dc8795; }
+.drill-flow-readings dt,.drill-flow-tanks dt,.drill-casing dt { font-size: 12px; }
+.drill-flow-readings dd { font-size: 22px; }
+.drill-flow-chart p,.drill-flow-columns,.drill-flow-head { font-size: 11px; }
+.drill-flow-columns { --md: 2.9rem; --shoe: 3rem; }
+.drill-flow-tanks b { font-size: 16px; }
+.drill-ui-modern .drill-primary-action { font-weight: 650; border-radius: 7px; }
+.drill-casing-card h2, .drill-casing-installed h2 { font-size: 13px; }
+.drill-casing-card p { font-size: 13px; }
+.drill-diagnostics { border-radius: var(--dm-radius); }
+.drill-diagnostics-content { font-size: 13px; }
+.drill-timebar { gap: 14px; padding: 5px 13px; background: #172638; }
+.drill-timebar > div { gap: 5px; }
+.drill-timebar button { min-height: 30px; padding: 4px 12px; }
+.drill-timebar .drill-risk-indicator { padding: 4px 10px; }
+.drill-time-status { font-size: 12px; }
+.drill-console { padding: 8px 13px; background: var(--drill-panel); }
+.drill-regulators { gap: 13px; }
+.drill-regulators > label, .drill-regulators > div { min-width: 0; padding: 7px 10px 5px; border: 1px solid var(--drill-line); border-radius: var(--dm-radius); background: var(--dm-card); }
+.drill-regulators label > span { min-height: 23px; font-size: 12px; }
+.drill-regulators label > span > b { font-size: 17px; }
+.drill-regulators label > small, .drill-regulators > div > small { min-height: 18px; font-size: 11px; }
+.drill-ui-modern .drill-pump, .drill-ui-modern .drill-pump[aria-pressed=true] { min-height: 22px; padding: 2px 6px; border: 1px solid #37765d; border-radius: 5px; color: var(--drill-green); background: #143a32; font-size: 11px; }
+.drill-ui-modern .drill-pump[aria-pressed=false] { background: var(--drill-panel-alt); color: var(--drill-muted); border-color: var(--drill-line); }
+.drill-steering { grid-template-columns: 230px minmax(0,1fr) 164px; gap: 14px; border-top: 0; height: 52px; min-height: 52px; padding-top: 0; margin-top: 8px; }
+.drill-steering h2 { font-size: 12px; line-height: 1.1; min-height: 13px; margin-bottom: 4px; }
+.drill-steering button { min-height: 29px; padding: 4px 7px; }
+.drill-steering-context, .drill-slide-controls, .drill-rotary-context { height: 52px; }
+.drill-rotary-context { padding: 0 9px; font-size: 13px; }
+.drill-bend { border-left: 1px solid var(--drill-line); padding-left: 12px; font-size: 12px; }
+.drill-bend > b { font-size: 15px; }
+.drill-view-switch { background: #09131fe8; border-color: var(--drill-line); border-radius: 8px; font-family: var(--dm-font); }
+.drill-ui-modern .drill-view-switch button { min-height: 31px; font-size: 12px; }
+.drill-header nav button[data-tooltip] { position: relative; }
+.drill-header nav button[data-tooltip]::after { position: absolute; z-index: 42; display: none; content: attr(data-tooltip); top: calc(100% + 8px); right: 0; width: max-content; max-width: 240px; padding: 8px 10px; border: 1px solid var(--dm-line-hover); border-radius: 7px; background: var(--dm-surface); box-shadow: 0 6px 18px #02060b99; color: var(--dm-text); font: 12px/1.35 var(--dm-font); text-align: left; white-space: normal; pointer-events: none; }
+.drill-header nav button[data-tooltip]:hover::after,.drill-header nav button[data-tooltip]:focus-visible::after { display: block; }
+.drill-graphics-control { background: #09131fe8; border: 1px solid var(--drill-line); border-radius: 8px; font-size: 12px; color: var(--drill-muted); font-family: var(--dm-font); padding: 2px 8px; }
+.drill-graphics-control select { font-size: 12px; padding: 2px 5px; color: var(--drill-text); background: var(--drill-panel-alt); border: 1px solid var(--drill-line); border-radius: 5px; }
+.drill-ui-modern .casing-planner { background: var(--drill-bg); }
+.casing-planner-controls label, .casing-pressure-legend { font-size: 12px; }
+.drill-fluid-balance table { font-size: 12px; }
+
+/* At larger sizes we can afford legible type and a less cramped instrument panel. */
+@media (min-width: 1650px) and (min-height: 900px) {
+  .drill-ui-modern { grid-template-rows: 64px minmax(0,1fr) 48px 174px; font-size: 14px; }
+  .drill-ui-modern h2 { font-size: 15px; }
+  .drill-header { gap: 22px; padding: 9px 18px; }
+  .drill-header .drill-brand { max-width: 310px; }
+  .drill-brand > div b { font-size: 16px; }
+  .drill-brand > div small { font-size: 12px; max-width: 240px; }
+  .drill-depths { --drill-depth-slot: 140px; --drill-angle-slot: 148px; }
+  .drill-depths > span { padding: 0 19px; font-size: 13px; }
+  .drill-depths b, .drill-budget b { font-size: 20px; }
+  .drill-header nav > button { font-size: 13px; min-height: 36px; padding: 7px 13px; }
+  .drill-sidebar-body { padding: 15px; }
+  .drill-live { min-height: 65px; padding: 12px 15px; }
+  .drill-live-reading > b { font-size: 22px; }
+  .drill-indicator-board { gap: 12px; }
+  .drill-indicator-board > section { padding: 10px 13px; }
+  .drill-progress-total > b { font-size: 25px; }
+  .drill-instruments > div { padding: 6px 9px; }
+  .drill-instruments b { font-size: 21px; }
+  .drill-instruments > div > span { font-size: 13px; }
+  .drill-aux-metrics b { font-size: 17px; }
+  .drill-aux-metrics span { font-size: 12px; }
+  .drill-density-window { font-size: 18px; }
+  .drill-density-control h2 b { font-size: 21px; }
+  .drill-quick-dock { padding: 12px 15px; gap: 10px; }
+  .drill-quick-dock > section { padding: 11px 12px; }
+  .drill-operation-dock button { min-height: 41px; font-size: 13px; }
+  .drill-timebar { padding: 6px 18px; }
+  .drill-timebar button { min-height: 34px; font-size: 13px; }
+  .drill-console { padding: 10px 18px; }
+  .drill-regulators { gap: 16px; }
+  .drill-regulators > label, .drill-regulators > div { padding: 10px 13px 7px; }
+  .drill-regulators label > span { font-size: 13px; }
+  .drill-regulators label > span > b { font-size: 20px; }
+  .drill-steering { grid-template-columns: 270px minmax(0,1fr) 200px; margin-top: 10px; height: 56px; }
+  .drill-steering button { min-height: 33px; font-size: 13px; }
+}
+@media (max-height: 850px) and (min-width: 851px) {
+  .drill-sidebar-body { padding: 7px 10px 8px; }
+  .drill-indicator-board { gap: 6px; }
+  .drill-indicator-board > section { padding: 6px 9px; }
+  .drill-live { min-height: 49px; padding: 6px 10px; }
+  .drill-progress-total > b { font-size: 19px; }
+  .drill-progress-label { margin: 1px 0; }
+  .drill-progress-track { height: 5px; margin-top: 3px; }
+  .drill-indicator-board .drill-instruments { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; margin-top: 5px; }
+  .drill-instruments > div { padding: 4px 5px; gap: 3px; }
+  .drill-instruments > div > span { font-size: 11px; min-height: 26px; }
+  .drill-instruments b { font-size: 14px; white-space: normal; }
+  .drill-instruments b small { font-size: 10px; white-space: nowrap; }
+  .drill-aux-metrics { margin-top: 6px; padding-top: 5px; }
+  .drill-aux-metrics > div { gap: 1px; }
+  .drill-aux-metrics span { font-size: 11px; }
+  .drill-aux-metrics b { font-size: 14px; }
+  .drill-mud input[type=range] { height: 18px; min-height: 18px; }
+  .drill-ui-modern .drill-prognosis-title { margin-top: 3px; font-size: 11px; }
+  .drill-ui-modern .drill-prognosis-note { margin-top: 3px; font-size: 11px; }
+  .drill-density-window { font-size: 14px; }
+  .drill-window-captions { font-size: 11px; margin-top: 2px; line-height: 1.2; }
+  .drill-quick-dock { padding: 6px 8px; gap: 6px; }
+  .drill-quick-dock > section { padding: 6px 7px; }
+  .drill-operation-dock .drill-operation-buttons { margin-top: 5px; }
+  .drill-operation-dock button { min-height: 30px; }
+  .drill-progress-total > b { font-size: 18px; }
+  .drill-progress-total { margin-top: 0; }
+  .drill-instruments > div > span { min-height: 24px; }
+  .drill-aux-metrics { margin-top: 4px; padding-top: 4px; }
+  .drill-sidebar-body { padding: 6px 9px; }
+  .drill-regulators > label,.drill-regulators > div { padding: 5px 9px 4px; }
+  .casing-pressure-chart { height: clamp(220px,34vh,270px); }
+  .casing-planner-controls label { padding: 5px 7px; }
+  .casing-planner { padding: 10px 12px; gap: 6px; }
+  .casing-plan-footer { padding-bottom: 5px; }
+}
+@media (max-width: 1500px) { .drill-ui-modern .drill-view-switch button { padding: 5px 7px; } }
+@media (max-width: 1200px) {
+  .drill-header { gap: 8px; padding: 5px 9px; }
+  .drill-brand > div { display: none; }
+  .drill-brand .drill-brand-arrow { display: none; }
+  .drill-depths { --drill-depth-slot: 94px; --drill-angle-slot: 108px; }
+  .drill-depths > span { padding: 0 8px; }
+  .drill-header nav { gap: 4px; }
+  .drill-header nav > button { padding: 5px 7px; }
+}
+@media (max-width: 850px) {
+  .drill-steering { grid-template-columns: 175px minmax(0,1fr); min-height: 68px; height: 68px; }
+  .drill-slide-controls { height: 68px; }
+  .drill-regulators { gap: 6px; }
+  .drill-console { min-height: 168px; }
+}
+@media (max-width: 700px) {
+  .drill-depths { flex: 0 0 auto; flex-wrap: nowrap; }
+  .drill-regulators > label, .drill-regulators > div { padding: 8px; }
+  .drill-steering { grid-template-columns: 1fr; height: auto; min-height: 0; }
+  .drill-steering-context, .drill-slide-controls { height: auto; }
+  .drill-operation-dock { position: static; }
+  .drill-quick-dock { grid-template-columns: minmax(0,1fr); }
+  .drill-header .drill-brand { max-width: none; }
+  .drill-header nav { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .drill-ui-modern button,.drill-ui-modern summary { transition: none; } }

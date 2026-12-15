@@ -1,0 +1,28 @@
+.pressure-project{color:#cbd5e1;font-size:12px;line-height:1.5}
+.pressure-project-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pressure-project-heading b{color:#e2e8f0;font-size:14px}
+.pressure-project-heading>span{padding:3px 9px;border:1px solid #276b61;border-radius:12px;color:#86efce;background:#123730}
+.pressure-project-heading>span[data-confidence=LOW]{color:#fcd581;background:#3b301b;border-color:#927a37}
+.pressure-project-heading>span[data-confidence=MEDIUM]{color:#bae6fd;background:#17334a;border-color:#3d6e93}
+.pressure-project td small{display:block;color:#aebed1;font-size:10px;margin-top:3px}
+.pressure-project p{margin:10px 0;color:#aebed1}
+.pressure-project svg{display:block;width:100%;max-height:335px;border:1px solid #27364d;border-radius:10px;background:#0b1423}
+.pressure-project svg text{fill:#aebed1;font:13px sans-serif}
+.pressure-grid{stroke:#27364d;stroke-width:1}
+.pressure-project-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:9px 0 15px}
+.pressure-project-legend span:nth-child(1){color:#38bdf8}.pressure-project-legend span:nth-child(2){color:#fb7185}.pressure-project-legend span:nth-child(3){color:#fbbf24}
+.pressure-project-table{overflow-x:auto;border:1px solid #27364d;border-radius:8px}
+.pressure-project table{width:100%;border-collapse:collapse;font-size:11px}
+.pressure-project th,.pressure-project td{padding:9px 10px;border-bottom:1px solid #27364d;text-align:left}
+.pressure-project th{background:#17243a;color:#b7c9df}.pressure-project td:nth-child(n+3){white-space:nowrap;font-variant-numeric:tabular-nums}
+.pressure-target-row{background:#fbbf2410;color:#fcd581}
+.pressure-project details{margin-top:12px}.pressure-project summary{cursor:pointer;color:#b7c9df}.pressure-project a{color:#65bef4;text-decoration:underline}
+.drill-ui-modern .drill-prognosis-note{font-size:var(--drill-label-size);color:#afbed2;margin-top:5px;line-height:1.3}
+.drill-ui-modern .drill-prognosis-title{margin-top:6px;color:#9edbc9;font-size:var(--drill-label-size)}
+.pressure-project{font:13px/1.5 var(--dm-font);color:var(--dm-text)}
+.pressure-project-heading b{font-size:15px}
+.pressure-project table{font-size:13px}
+.pressure-project td small{font-size:11px;color:var(--dm-muted)}
+.pressure-project th{background:var(--dm-raised);color:var(--dm-muted)}
+.pressure-project th,.pressure-project td{border-color:var(--dm-line)}
+.pressure-project svg{border-color:var(--dm-line);background:var(--dm-card)}

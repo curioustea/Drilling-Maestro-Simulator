@@ -1,0 +1,61 @@
+.well-report-backdrop,.well-advice-backdrop{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:14px;background:#02060edb;color:#e9eef8;font:13px/1.4 system-ui,sans-serif;color-scheme:dark}
+.well-report{position:relative;display:flex;flex-direction:column;width:min(1280px,100%);max-height:95vh;overflow:hidden;border:1px solid #34445e;border-radius:12px;background:#0c1423;box-shadow:0 15px 70px #0009}
+.well-report *,.profile-viewer *{box-sizing:border-box}
+.well-report h2,.well-report h3,.well-report h4{margin:0;font-weight:600}
+.well-report h2{font-size:16px}.well-report h3{font-size:13px}.well-report h4{font-size:12px}
+.well-report button,.profile-viewer button{padding:7px 11px;border:1px solid #34445e;border-radius:5px;background:#1b2b43;color:#e9eef8;font:inherit;font-size:12px;cursor:pointer}
+.well-report button:hover,.profile-viewer button:hover{border-color:#94a9c5}.well-report button:focus-visible,.profile-viewer button:focus-visible{outline:2px solid #ffb425;outline-offset:2px}
+.well-report button:disabled{opacity:.4;cursor:default}.well-report small{display:block;color:#a9b8ce;font-size:11px;line-height:1.4}
+.well-report-header{display:flex;align-items:center;gap:20px;padding:12px 16px;background:#101c30;border-bottom:1px solid #293a53;flex:none}
+.well-report-header>div:first-child{flex:1}.well-report-header>div>span{font-size:10px;letter-spacing:.06em;color:#ffb425}.well-report-header>button{font-size:22px;line-height:1;padding:4px 8px}
+.well-grade{display:flex;align-items:center;gap:10px}.well-grade>b{font-size:28px;line-height:1;color:#ffb425}.well-grade>span{color:#e9eef8!important;font-size:15px!important;white-space:nowrap}
+.well-report-body{overflow-y:auto;padding:12px;min-height:0}.well-report-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px}
+.well-report-visual,.well-report-results{display:flex;flex-direction:column;gap:10px;min-width:0}.well-report-card{padding:10px 12px;background:#111e31;border:1px solid #263851;border-radius:8px;min-width:0}
+.well-report-card h3{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;color:#c9d6e8}.well-profile{padding-bottom:7px}
+.well-profile .well-profile-preview{position:relative;display:block;width:100%;height:245px;padding:0;overflow:hidden;background:#080e1a;border-color:#273a54}.well-profile-preview img{width:100%;height:100%;object-fit:contain}.well-profile-preview>span{position:absolute;right:8px;bottom:6px;padding:2px 5px;background:#17243be8;border-radius:3px;font-size:11px}
+.well-profile-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;color:#a9b8ce;font-size:10px}.well-profile-caption>button{padding:4px 7px;white-space:nowrap;font-size:11px}.well-profile>small:empty{display:none}
+.well-expenses p{margin:0 0 8px;font-size:11px;color:#b4c4da}.well-expenses strong{color:#ffcf75;font-weight:500}.well-expenses>div{display:grid;gap:6px}.well-expenses>div>div{display:grid;grid-template-columns:minmax(0,1fr) 45px 86px;gap:8px;align-items:center;font-size:11px}.well-expenses b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.well-expenses i{height:4px;background:#243952;border-radius:3px;overflow:hidden}.well-expenses i>span{display:block;height:100%;background:#ffb425}
+.well-kpi-grid,.well-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.well-metric{display:grid;align-content:start;gap:2px;padding:7px 8px;background:#0b1525;border:1px solid #22354d;border-radius:5px;min-width:0}.well-metric>span{color:#a9b8ce;font-size:11px}.well-metric>b{font-size:16px;line-height:1.3;font-variant-numeric:tabular-nums;font-weight:600}.well-metric.is-negative>b{color:#ff9a9a}.well-stat-grid .well-metric{padding:5px 8px}.well-stat-grid .well-metric>b{font-size:15px}
+.well-mode-shares{margin-top:8px;border-top:1px solid #273951;padding-top:8px}.well-mode-bar{display:flex;height:5px;border-radius:4px;overflow:hidden;background:#2b4057;margin:6px 0}.well-mode-bar>span:first-child{background:#ffb425}.well-mode-bar>span:last-child{background:#65bef4}.well-mode-shares p{display:flex;justify-content:space-between;margin:3px 0;font-size:12px}.well-mode-shares p>span:first-child{color:#ffd17d}.well-mode-shares p>span:last-child{color:#8ad2ff}.well-mode-shares small{font-size:10px}
+.well-verdict{padding:9px 12px;margin:0;background:#2d281d;border:1px solid #665637;border-radius:7px;color:#e5d4ac;font-size:11px}
+.well-finish-early{margin-top:10px;color:#ffcf75;font-size:12px}.well-finish-early p{margin:5px 0}.well-finish-early button{margin-right:6px;padding:5px 8px;font-size:11px}
+.well-report-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-top:1px solid #293a53;background:#101c30;flex:none}.well-report-footer>div{display:flex;gap:8px}.well-report .well-advice-button{color:#8ed8ff;border-color:#3c627e}.well-report .well-next{background:#ffb425;border-color:#ffb425;color:#201701;font-weight:600}
+.well-advice-backdrop{z-index:56;background:#02060ecf}.well-advice{width:min(760px,100%);max-height:85vh;display:flex;flex-direction:column;border:1px solid #45617f;border-radius:9px;background:#101c30;box-shadow:0 10px 60px #0009}.well-advice>header{display:flex;justify-content:space-between;gap:15px;padding:14px;border-bottom:1px solid #30445f}.well-advice>div{overflow-y:auto;padding:4px 14px 14px}.well-advice article{padding:11px 0;border-bottom:1px solid #293d57}.well-advice article:last-child{border:0}.well-advice h4{color:#ffd17d;font-size:13px}.well-advice p{margin:5px 0 0;font-size:12px;color:#d2deed}
+.profile-viewer{position:fixed;inset:0;width:96vw;height:95vh;max-width:96vw;max-height:95vh;padding:0;margin:auto;border:1px solid #4e6682;border-radius:8px;background:#080e1a;color:#e9eef8;overflow:hidden;font:13px/1.4 system-ui,sans-serif}.profile-viewer::backdrop{background:#01040bea}.profile-viewer>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;height:54px;border-bottom:1px solid #34445e;background:#101c30}.profile-viewer>header>div{display:flex;gap:8px}.profile-viewer-image{height:calc(100% - 54px);overflow:auto;display:flex;align-items:center;justify-content:center}.profile-viewer-image img{display:block;width:100%;height:100%;object-fit:contain}.profile-viewer-image.is-full-size{display:block}.profile-viewer-image.is-full-size img{width:auto;height:auto;max-width:none;margin:auto}
+@media(min-height:850px){.well-profile .well-profile-preview{height:310px}.well-metric{padding:10px}.well-stat-grid .well-metric{padding:9px}.well-report-body{padding:16px}.well-report-grid{gap:16px}}
+@media(min-width:1100px){.well-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.well-stat-grid .well-metric>b{font-size:14px}}
+@media(max-height:750px) and (min-width:1100px){.well-profile .well-profile-preview{height:190px}.well-report-card{padding:8px 10px}.well-kpi-grid{gap:6px}.well-metric{padding:5px 7px}.well-kpi-grid .well-metric>b{font-size:14px}.well-kpi-grid .well-metric small{font-size:10px}.well-stat-grid{gap:6px}.well-stat-grid .well-metric{padding:4px 7px}.well-report-header{padding:10px 14px}.well-expenses>div{gap:5px}.well-verdict{padding:7px 10px}}
+@media(max-width:900px){.well-report-header{gap:10px}.well-report-header h2{font-size:13px}.well-report-grid{grid-template-columns:1fr}.well-report-visual{display:grid;grid-template-columns:1fr 1fr}.well-profile-caption{flex-wrap:wrap}.well-expenses>div>div{grid-template-columns:minmax(0,1fr) 75px}.well-expenses i{display:none}.well-profile .well-profile-preview{height:200px}.well-report-footer{flex-wrap:wrap}.well-report-footer>div{flex-wrap:wrap}}
+@media(max-width:600px){.well-report-backdrop{padding:6px}.well-grade small{display:none}.well-report-visual{display:flex}.well-report-footer button{font-size:11px;padding:6px}.well-report-header{padding:10px}.profile-viewer>header>b{display:none}.profile-viewer>header>div{margin-left:auto}}
+
+/* Report follows the same visual language as the console and other windows. */
+.well-report-backdrop,.well-advice-backdrop{background:#020812df;font:14px/1.4 var(--dm-font);color:var(--dm-text)}
+.well-report{width:min(1400px,100%);max-height:calc(100dvh - 28px);border:1px solid var(--dm-line-hover);border-radius:var(--dm-panel-radius);background:var(--dm-surface);box-shadow:var(--dm-shadow)}
+.well-report-header,.well-report-footer{background:var(--dm-bg);border-color:var(--dm-line);padding:12px 16px}
+.well-report-header h2{font-size:18px;line-height:1.3;color:var(--dm-text)}
+.well-report-header>div>span{font-size:12px;color:var(--dm-accent)}
+.well-grade>b{font-size:32px;color:var(--dm-accent)}
+.well-grade>span{font-size:17px!important}
+.well-report button,.profile-viewer button{min-height:34px;padding:7px 12px;border:1px solid var(--dm-line);border-radius:7px;background:var(--dm-raised);color:var(--dm-text);font-size:13px;transition:background-color .15s,border-color .15s}
+.well-report button:not(:disabled):hover,.profile-viewer button:not(:disabled):hover{border-color:var(--dm-line-hover);filter:brightness(1.12)}
+.well-report-header>button{width:36px;height:36px;padding:0;font-size:22px}
+.well-report .well-next{background:var(--dm-accent);border-color:var(--dm-accent);color:#281b09}
+.well-report-body{scrollbar-gutter:stable;padding:14px}
+.well-report-card{padding:12px;background:var(--dm-card);border-color:var(--dm-line);border-radius:var(--dm-radius)}
+.well-report-card h3{font-size:14px;color:var(--dm-text);margin-bottom:9px}
+.well-report .well-profile-preview{height:236px;background:var(--dm-bg)}
+.well-profile-preview>span{font-size:12px;bottom:9px;right:10px;padding:4px 7px}
+.well-profile-caption,.well-expenses p,.well-expenses>div>div,.well-mode-shares small,.well-report small{font-size:12px;color:var(--dm-muted)}
+.well-expenses>div>div{grid-template-columns:minmax(0,1fr) 52px 96px}
+.well-expenses i{height:6px}
+.well-metric{padding:8px 9px;border:1px solid var(--dm-line);border-radius:7px;background:var(--dm-raised)}
+.well-metric>span{font-size:12px;line-height:1.3;color:var(--dm-muted)}
+.well-metric>b,.well-stat-grid .well-metric>b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.well-stat-grid .well-metric{padding:7px 9px}
+.well-verdict{font-size:12px;color:#ffe0ab;border-color:#8b703d}
+.well-finish-early{font-size:13px}
+.well-advice{background:var(--dm-surface);border-color:var(--dm-line-hover);border-radius:var(--dm-panel-radius);box-shadow:var(--dm-shadow)}
+.well-advice p{font-size:14px;color:var(--dm-text)}
+.profile-viewer{background:var(--dm-bg);font-family:var(--dm-font);color:var(--dm-text);border-color:var(--dm-line-hover)}
+@media(min-height:950px){.well-report-body{padding:18px}.well-report-card{padding:16px}.well-report .well-profile-preview{height:330px}.well-metric{padding:12px}.well-report-header{padding:16px 20px}}
+@media(max-width:900px){.well-expenses>div>div{grid-template-columns:minmax(0,1fr) 90px}.well-report .well-profile-preview{height:200px}}

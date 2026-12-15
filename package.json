@@ -1,0 +1,67 @@
+{
+  "name": "drilling-maestro",
+  "private": true,
+  "type": "module",
+  "version": "0.4.0-beta.1",
+  "description": "Drilling Maestro — a 2D well construction simulator",
+  "author": "Drilling Maestro",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit",
+    "test": "node --test \"tests/*.test.ts\" \"tests/*.test.cjs\"",
+    "test:menu": "node tests/menu-smoke.cjs",
+    "test:demo": "node tests/menu-smoke.cjs --guided",
+    "test:localization": "node tests/menu-smoke.cjs --localization --guided --guided-quick",
+    "brand:icons": "node scripts/render-brand-icons.cjs",
+    "electron:start": "electron .",
+    "dist:win": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows-exe.ps1 -NoPause"
+  },
+  "build": {
+    "appId": "com.maestrodrilling.sim2d",
+    "productName": "Maestro Drilling",
+    "directories": {
+      "output": ".cache/packaging"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "dir"
+      ],
+      "icon": "public/pwa-512x512.png"
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "tar": "8.1.8"
+  }
+}

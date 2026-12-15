@@ -1,0 +1,21 @@
+import { t, tx } from "../i18n/index.ts";
+import React from 'react';
+import type {LocationScenario,WellTargetSpec} from '../types/drilling';
+import {PressurePrognosisPanel} from './PressurePrognosisPanel';
+
+export function ExplorationBriefing({scenario,target,onClose}:{scenario:LocationScenario;target:WellTargetSpec;onClose:()=>void}) {
+  const core=target.coreProgram!,route=target.route!;
+  return <div className="dm-modal-backdrop fixed inset-0 z-50 flex items-center justify-center"><section role="dialog" aria-modal="true" aria-label={t("Задание на разведочную скважину")} className="dm-modal dm-wide w-full flex flex-col overflow-hidden text-slate-200">
+    <header className="dm-modal-header"><div><p className="text-amber-300 text-xs">{t("РАЗВЕДОЧНАЯ СКВАЖИНА · S-ПРОФИЛЬ · ЗАДАНИЕ ")}{tx(target.seed)}</p><h2>{tx(target.wellNumber)} · {tx(scenario.name)}</h2></div><button onClick={onClose} aria-label={t("Закрыть задание")}>×</button></header>
+    <div className="dm-modal-body p-5 space-y-5 text-sm">
+      <section><h3 className="text-amber-300">{t("Траектория и программа")}</h3><p>{t("Цель: E=")}{tx(target.targetEast.toFixed(0))}{t(" м, кровля ")}{tx(target.targetTVD.toFixed(1))}{t(" м TVD, допуск ±")}{tx(target.targetDiameter/2)}{t(" м. KOP не выше ")}{tx(target.kopDepthTVD)}{t(" м. У коллектора — вертикаль, угол ≤")}{tx(core.maxInclination)}{t("°, вертикальный участок перед входом в пласт не менее ")}{tx(core.verticalApproach)}{t(" м.")}</p>
+      <svg viewBox="0 0 600 150" role="img" aria-label={t("S-профиль разведочной скважины с вертикальным участком отбора керна")} className="w-full h-32"><path d="M100 8 V35 Q100 50 130 70 L240 105 Q270 125 270 135 V145" stroke="#65bef4" fill="none" strokeWidth="4"/><path d="M30 133 H570" stroke="#eeb84e" strokeDasharray="5 4"/><text x="290" y="145" fill="#eeb84e" fontSize="13">{t("Вертикальный участок · отбор керна")}</text><text x="140" y="30" fill="#ccd7e2" fontSize="13">{t("Набор → удержание → снижение зенитного угла")}</text></svg>
+      <p>{t("Один расчётный ориентир: начало набора около ")}{tx(route.kickoffTVD.toFixed(0))}{t(" м TVD, угол ")}{tx(route.buildAngle)}{t("°, удержание около ")}{tx(route.holdMD.toFixed(0))}{t(" м MD, выход на вертикаль примерно за 40 м до кровли. Это ориентир для стартовой КНБК, а не автопилот: контролируйте фактическую траекторию и попадание в цель.")}</p></section>
+      <section><h3 className="text-amber-300">{t("Отбор керна: ")}{tx(core.topTVD.toFixed(1))}–{tx(core.bottomTVD.toFixed(1))}{t(" м TVD")}</h3><p>{t("До начала интервала установите керноотборную компоновку через СПО. Выберите рейс 1, 3 или 6 м, задайте нагрузку, обороты и расход. Следите за заполнением, сохранностью и признаками подклинивания; извлекайте керн через СПО.")}</p><p>{t("Завершение — после отбора всего интервала и извлечения последнего керна. Дополнительной горизонтальной проходки нет. При пропуске программы можно завершить скважину досрочно с фактически заработанными баллами.")}</p></section>
+      <section><h3 className="text-amber-300">{t("Оценка · 100 баллов")}</h3><p>{t("Попадание в цель — 25; вертикальный вход — 10; S-профиль (набор ≥15° и вертикальный участок перед входом в пласт ≥")}{tx(core.verticalApproach)}{t(" м) — 5; проходка с отбором керна — 10; выход керна — 15; сохранность — 10; бюджет и безопасность — 25. Полные баллы за выход и сохранность: ≥80% и ≥90% соответственно. Предупреждение при сохранности ниже 65%, остановка рейса при 25%.")}</p><p className="text-slate-400 text-xs">{t("Эти допуски, риски, стоимость компоновки $35 000 и керноприёмника $1 800 за рейс — настройки первой игровой версии. СПО дополнительно учитывает глубину и суточную ставку.")}</p></section>
+      <PressurePrognosisPanel scenario={scenario}/>
+      <section><h3>{t("Основа проекта")}</h3><p>{tx(scenario.geologyNote)}</p>{tx(scenario.geologySources?.map(source=><p key={source.url}><a href={source.url} target="_blank" rel="noreferrer" className="text-sky-300">{tx(source.title)}</a></p>))}</section>
+    </div>
+    <footer className="dm-modal-footer flex justify-end"><button onClick={onClose} className="rounded bg-amber-400 text-slate-950 font-bold px-4 py-2">{t("Принять задание · оставить на паузе")}</button></footer>
+  </section></div>;
+}

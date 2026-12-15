@@ -1,0 +1,75 @@
+import type {CoreState} from '../../types/drilling';
+import type { CasingSize } from '../../types/drilling';
+import type { HydraulicsDisplay, WellHydraulics } from '../../simulation/wellHydraulics';
+import type { DrillingPhysicsEngine, WellControlStatus } from '../../simulation/physicsEngine';
+import type { DrillingControls, DrillingTelemetry, EquipmentState, Financials, IncidentType, TimeWarp, TrajectoryPoint, LocationScenario, Layer, KpiProgress, WellTargetSpec, BhaType, ViewMode } from '../../types/drilling';
+
+export interface DrillingConsoleProps {
+  hydraulics?: WellHydraulics;
+  hydraulicsDisplay?: HydraulicsDisplay;
+  wellControlStatus?: WellControlStatus;
+  killPlan?: ReturnType<DrillingPhysicsEngine['getKillPlan']>;
+  onChokeOpening?: (opening: number) => void;
+  onWellControlHelp?: () => void;
+  fluidIncidents?: ReturnType<DrillingPhysicsEngine['getFluidIncidents']>;
+  completionIssue?: string;
+  onRefillMud?: () => void;
+  onControlledCirculation?: (enabled: boolean) => void;
+  getCasingOperation?: () => { casing: CasingSize; reason?: string; hours: number; cost: number } | undefined;
+  onRunCasing?: (expectedMd: number) => boolean;
+  plannedCasingMd?: number;
+  onPlanCasing?: (md: number) => void;
+  core?:CoreState;
+  onStartCoreRun?:(capacity:1|3|6)=>void;
+  onRetrieveCore?:()=>void;
+  onAcknowledgeCore?:()=>void;
+  onPauseForCore?:()=>void;
+  scenario: LocationScenario;
+  controls: DrillingControls;
+  onUpdateControls: (newControls: Partial<DrillingControls>) => void;
+  telemetry: DrillingTelemetry;
+  equipment: EquipmentState;
+  financials: Financials;
+  trajectory: TrajectoryPoint[];
+  currentPoint: TrajectoryPoint;
+  timeWarp: TimeWarp;
+  onSetTimeWarp: (warp: TimeWarp) => void;
+  activeIncident: IncidentType;
+  incidentSeverity: number;
+  bopClosed: boolean;
+  stickingRisk: number;
+  stickingWarningOpen: boolean;
+  onDismissStickingWarning: () => void;
+  currentLayer?: Layer;
+  onCloseBop: () => void;
+  onOpenBop: () => void;
+  onAddBarite: (kg: number) => void;
+  onWorkString: () => void;
+  onSpotOilPill: () => void;
+  onTripPipe: (bha?: BhaType) => void;
+  onPerformFishingJob?: () => void;
+  onOpenStore: () => void;
+  kpiProgress?: KpiProgress;
+  targetSpec?: WellTargetSpec;
+}
+
+export interface DrillingHeaderProps {
+  onSave?:()=>void;saveStatus?:string;
+  onOpenMainMenu:()=>void;isDemo:boolean;busy:boolean;
+  location: LocationScenario;
+  onOpenLocationModal: () => void;
+  onOpenStoreModal: () => void;
+  onOpenHelpModal: () => void;
+  onOpenBriefingModal: () => void;
+  onOpenSummaryModal: () => void;
+  isMuted: boolean;
+  onToggleMute: () => void;
+  viewMode: ViewMode;
+  onCycleViewMode: () => void;
+  tvd: number;
+  md: number;
+  inclination: number;
+  sector?: 'EAST' | 'WEST' | 'VERTICAL';
+  budgetRemaining: number;
+  inPayZone: boolean;
+}

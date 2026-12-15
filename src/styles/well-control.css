@@ -1,0 +1,43 @@
+.well-control-help { display: grid; gap: 14px; }
+.well-control-help h3 { margin: 0; color: #f1f5f9; font-size: 19px; }
+.well-control-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+.well-control-steps li { display: grid; gap: 3px; padding: 10px; border: 1px solid #334155; border-radius: 8px; background: #101d30; }
+.well-control-steps b { color: #f8e0a4; font-size: 13px; }
+.well-control-practice { display: grid; gap: 10px; padding: 12px; border: 1px solid #475569; border-radius: 10px; background: #0b1628; }
+.well-control-practice header, .drill-kill-sheet header { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.well-control-practice h4 { margin: 0; color: #f8fafc; font-size: 14px; }
+.well-control-practice header span, .well-control-practice small { color: #a6b6c9; }
+.well-control-modes, .well-control-practice-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.well-control-practice button { padding: 5px 9px; border: 1px solid #52657a; border-radius: 6px; color: #e2e8f0; background: #17273b; cursor: pointer; }
+.well-control-practice button[aria-pressed=true] { border-color: #e7b95c; background: #3e2e14; color: #ffe7a7; }
+.well-control-practice button:focus-visible { outline: 2px solid #f8d275; outline-offset: 2px; }
+.well-control-practice-grid { display: grid; grid-template-columns: minmax(130px, .85fr) 1.15fr; gap: 16px; }
+.well-control-figure { margin: 0; background: #0e1e33; border-radius: 7px; }
+.well-control-flow-label { display: flex; gap: 20px; justify-content: center; padding: 6px 4px; font-size: 11px; }
+.well-control-bore { position: relative; height: 168px; margin: 0 16px; overflow: hidden; }
+.well-control-pipe, .well-control-annulus { position: absolute; top: 0; bottom: 0; width: 19%; border: 1px solid #7291a9; border-radius: 3px; }
+.well-control-pipe { left: 26%; background: #184b70; }
+.well-control-annulus { left: 55%; background: #176176; }
+.well-control-gas { position: absolute; left: 55%; width: 19%; min-height: 4px; border: 1px solid #fff1ba; background: repeating-linear-gradient(135deg, #ffd477 0 3px, #e87923 3px 6px); transition: top .17s linear, height .17s linear; }
+.well-control-shoe { position: absolute; left: 2%; right: 2%; color: #d6dfeb; padding-left: 2px; font-size: 10px; line-height: 1.1; border-top: 1px dashed #93a7bd; }
+.well-control-figure figcaption { padding: 6px 8px; color: #ffe0a2; }
+.well-control-figure i { display: inline-block; width: 9px; height: 9px; background: #f9bf59; margin-right: 3px; }
+.well-control-practice-controls { display: grid; gap: 8px; align-content: start; }
+.well-control-practice-controls p, .well-control-note, .drill-kill-sheet p { margin: 0; }
+.drill-kill-sheet { display: grid; gap: 6px; border: 1px solid var(--drill-line, #475569); border-radius: 7px; padding: 8px; background: var(--drill-bg, #101d30); }
+.drill-kill-sheet details p { margin-top: 4px; }
+.drill-choke { display: grid; gap: 2px; }
+.drill-choke span { display: flex; justify-content: space-between; gap: 5px; }
+.drill-choke input { width: 100%; accent-color: #f0c46f; }
+.drill-kill-warning { color: #ffd0a1; }
+.drill-fluid-balance { overflow: auto; }
+.drill-fluid-balance table { width: 100%; border-collapse: collapse; text-align: right; font-size: 11px; }
+.drill-fluid-balance th, .drill-fluid-balance td { border-bottom: 1px solid var(--drill-line, #475569); padding: 3px; }
+.drill-fluid-balance th:first-child { text-align: left; }
+@media (max-width: 540px) { .well-control-steps { grid-template-columns: 1fr; } .well-control-practice-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .well-control-gas { transition: none; } }
+.well-control-steps li,.well-control-practice,.drill-kill-sheet{background:var(--dm-card);border-color:var(--dm-line);border-radius:var(--dm-radius)}
+.well-control-steps b{color:var(--dm-accent-strong);font-size:14px}
+.well-control-practice h4{font-size:15px;color:var(--dm-text)}
+.well-control-practice button{min-height:34px;border-color:var(--dm-line);background:var(--dm-raised)}
+.well-control-practice button[aria-pressed=true]{background:var(--dm-accent);color:#281b09;border-color:var(--dm-accent)}
