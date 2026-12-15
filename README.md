@@ -1,6 +1,6 @@
 # Drilling Maestro
 
-**[Play in your browser](https://curioustea.github.io/Drilling-Maestro-Simulator/)** · [Русская версия](README.ru.md) · **Version 0.4.0-beta.2** · Playable pre-release · EN / RU
+**[Play in your browser](https://curioustea.github.io/Drilling-Maestro-Simulator/)** · **[Download for Windows x64](https://github.com/curioustea/Drilling-Maestro-Simulator/releases/tag/v0.4.0-beta.2)** · [Русская версия](README.ru.md) · **Version 0.4.0-beta.2** · Playable pre-release · EN / RU
 
 **Drilling Maestro is a 2D simulator of directional oil and gas well construction.** The aim is to let players drill a well under conditions that approximate real-world drilling. Plan a trajectory through the geological section, steer the bit into the target formation, adjust drilling parameters, manage equipment and respond to changing downhole conditions while completing the assignment within budget.
 
@@ -8,7 +8,7 @@
 
 ## Play the game
 
-Open the browser version via the link above, or [run the game locally / build the Windows application](#run-from-source). Start with **Quick demo** to learn the drilling controls, or choose **New well** to work through a full assignment.
+Open the browser version or download the portable Windows ZIP using the links above. You can also [run the game locally or build it from source](#run-from-source). Start with **Quick demo** to learn the drilling controls, or choose **New well** to work through a full assignment.
 
 The guided demo introduces the actual drilling console, changes in rock conditions, directional steering, example complications and the final report. It uses a separate trial session, so exploring it does not overwrite a saved well.
 
